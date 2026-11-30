@@ -32,19 +32,7 @@ if ( count ( $refsets ) > 0 ) {
 
 		// Button for the full form
 
-		echo "<button onclick=\"nbtExportData('extraction', ";
-
-		echo $refset['id'];
-
-		echo ", ";
-
-		echo $form['id'];
-
-		echo ", 0);\">Export \"";
-		
-		echo $form['name'];
-
-		echo "\" extractions (full form)</button>";
+		echo '<p><a href="' . SITE_URL . 'export/save.php?formid=' . $form['id'] . '&refsetid=' . $refset['id'] . '&export_type=base&step=extraction">' . $form['name'] . '</a></p>';
 
 		// Drop-down for IRR options
 
@@ -111,19 +99,9 @@ if ( count ( $refsets ) > 0 ) {
 
 	    if ( count ( $reconciledrefs ) > 0 ) {
 
-		echo "<button onclick=\"nbtExportData('extraction', ";
+		// Button for the final form
 
-		echo $refset['id'];
-
-		echo ", ";
-		
-		echo $form['id'];
-
-		echo ", 1);\">Export \"";
-
-		echo $form['name'];
-
-		echo "\" final (full form)</button>";
+		echo '<p><a href="' . SITE_URL . 'export/save.php?formid=' . $form['id'] . '&refsetid=' . $refset['id'] . '&export_type=base&step=final">' . $form['name'] . '</a></p>';
 
 	    } else {
 
@@ -155,21 +133,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $extracted_rows ) > 0 ) {
 
-			    echo "<td>";
-
-			    echo "<button onclick=\"nbtExportData('table_data', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-			    
-			    echo $element['columnname'];
-
-			    echo "', 0);\">Export \"";
-			    
-			    echo $element['displayname'];
-
-			    echo '" table data</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?tablename=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=extraction">Export "' . $element['displayname'] . '" table data</a></p></td>';
 
 			} else {
 
@@ -183,19 +147,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $reconciled_rows ) > 0 ) {
 
-			    echo "<td><button onclick=\"nbtExportData('table_data', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-
-			    echo $element['columnname'];
-
-			    echo '\', 1);">Export "';
-
-			    echo $element['displayname'];
-
-			    echo '" final table data</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?tablename=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=final">Export "' . $element['displayname'] . '" final table data</a></p></td>';
 			    
 			} else {
 
@@ -225,19 +177,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $extracted_rows ) > 0 ) {
 
-			    echo "<td><button onclick=\"nbtExportData('ltable_data', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-
-			    echo $element['columnname'];
-
-			    echo '\', 0);">Export "';
-			    
-			    echo $element['displayname'];
-
-			    echo '" table data</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?tablename=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=extraction">Export "' . $element['displayname'] . '" table data</a></p></td>';
 
 			} else {
 
@@ -251,19 +191,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $reconciled_rows ) > 0 ) {
 
-			    echo "<td><button onclick=\"nbtExportData('ltable_data', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-
-			    echo $element['columnname'];
-
-			    echo '\', 1);">Export "';
-
-			    echo $element['displayname'];
-
-			    echo '" final table data</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?tablename=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=final">Export "' . $element['displayname'] . '" final table data</a></p></td>';
 			    
 			} else {
 

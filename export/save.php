@@ -8,7 +8,7 @@ if (nbt_get_privileges_for_userid ( $_SESSION[INSTALL_HASH . '_nbt_userid'] ) < 
     $allgood = FALSE;
 }
 
-if (! is_numeric($_GET['formid'])) {
+if (isset($_GET['formid']) && ! is_numeric($_GET['formid'])) {
     $allgood = FALSE;
 }
 
@@ -29,8 +29,10 @@ if ($allgood) {
     $filename = date("Y-m-d-His");
     
     // Get the name of the form and make it filename-friendly
-    $form = nbt_get_form_for_id($_GET['formid']);
-    $formname = nbt_remove_special($form['name']);
+    if (isset($_GET['formid'])) {
+	$form = nbt_get_form_for_id($_GET['formid']);
+	$formname = nbt_remove_special($form['name']);
+    }
 
     // Get the name of the reference set and make it filename-friendly
     $refset = nbt_get_refset_for_id($_GET['refsetid']);
@@ -50,8 +52,10 @@ if ($allgood) {
     }
     
     $rs_cols_string = "referenceset_" . $_GET['refsetid'] . "." . implode(", referenceset_" . $_GET['refsetid'] . ".", $rscols_to_export);
-    
-    $filename .= "_form_" . $formname;
+
+    if (isset($_GET['formid'])) {
+	$filename .= "_form_" . $formname;
+    }
     $filename .= "_refset_" . $rsname;
 
     switch ($_GET['export_type']) {
@@ -308,17 +312,17 @@ if ($allgood) {
 	    // Table data (incl. ltable_data)
 
 	    
-	    $table_element = nbt_get_table_element_by_tablename ($_GET['formid']);
+	    $table_element = nbt_get_table_element_by_tablename ($_GET['tablename']);
 	    $form = nbt_get_form_for_id($table_element['formid']);
 	    $formname = nbt_remove_special($form['name']);
 	    
 	    switch ($_GET['step']) {
 		case "extraction":
-		    $filename .= "_table" . $_GET['formid'] . $formname;
+		    $filename .= "_table" . $_GET['tablename'];
 		    
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_POST['refsetid'] . ", tabledata_" . $_POST['formid'] . " WHERE tabledata_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND tabledata_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id;");
+			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_GET['refsetid'] . ", tabledata_" . $_GET['tablename'] . " WHERE tabledata_" . $_GET['tablename'] . ".refsetid = " . $_GET['refsetid'] . " AND tabledata_" . $_GET['tablename'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -334,11 +338,11 @@ if ($allgood) {
 		    
 		    break;
 		case "final":
-		    $filename .= "_finaltable" . $_GET['formid'] . $formname;
+		    $filename .= "_finaltable" . $_GET['tablename'];
 		    
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_POST['refsetid'] . ", mtable_" . $_POST['formid'] . " WHERE mtable_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND mtable_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id;");
+			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_GET['refsetid'] . ", mtable_" . $_GET['tablename'] . " WHERE mtable_" . $_GET['tablename'] . ".refsetid = " . $_GET['refsetid'] . " AND mtable_" . $_GET['tablename'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
