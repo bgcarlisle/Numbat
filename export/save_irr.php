@@ -4,8 +4,8 @@ include_once ("../config.php");
 
 $element = nbt_get_form_element_for_elementid ($_GET['elementid']);
 
-header("Content-Type: text/tsv");
-header("Content-Disposition: attachment; filename=" . $element['columnname'] . ".tsv");
+header("Content-Type: text/csv");
+header("Content-Disposition: attachment; filename=" . $element['columnname'] . ".csv");
 
 if ( nbt_get_privileges_for_userid ( $_SESSION[INSTALL_HASH . '_nbt_userid'] ) >= 2 ) {
     
