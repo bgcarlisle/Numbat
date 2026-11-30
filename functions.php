@@ -2938,6 +2938,35 @@ function nbt_get_all_final_for_refset_and_form ( $refsetid, $formid ) {
 function nbt_get_final ( $formid, $refsetid, $refid, $insert = TRUE ) {
 
     // By default, try to insert
+    $formid = intval($formid);
+
+    try {
+
+	$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
+	$stmt = $dbh->prepare("SELECT * FROM `m_extractions_" . $formid . "` WHERE `refsetid` = :refset AND `referenceid` = :refid LIMIT 1;");
+
+	$stmt->bindParam(':refset', $rsid);
+	$stmt->bindParam(':refid', $rid);
+
+	$rsid = $refsetid;
+	$rid = $refid;
+
+	$stmt->execute();
+
+	$result = $stmt->fetchAll();
+
+	$dbh = null;
+
+	if (count($result) == 1) {
+	    $insert = FALSE;
+	}
+
+    }
+
+    catch (PDOException $e) {
+	echo $e->getMessage();
+    }
+    
     // If it's already there, it will fail
     // Hooray for MySQL indices
 
@@ -2946,7 +2975,7 @@ function nbt_get_final ( $formid, $refsetid, $refid, $insert = TRUE ) {
 	try {
 
 	    $dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-	    $stmt = $dbh->prepare ("INSERT INTO `m_extractions_" . $formid . "` (refsetid, referenceid) VALUES (:refset, :refid);");
+	    $stmt = $dbh->prepare ("INSERT INTO `m_extractions_" . $formid . "` (`refsetid`, `referenceid`, `status`) VALUES (:refset, :refid, 0);");
 
 	    $stmt->bindParam(':refset', $rsid);
 	    $stmt->bindParam(':refid', $rid);
