@@ -221,19 +221,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $extracted_rows ) > 0 ) {
 
-			    echo "<td><button onclick=\"nbtExportData('sub_extraction', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-			    
-			    echo $element['columnname'];
-
-			    echo '\', 0);">Export "';
-			    
-			    echo $element['displayname'];
-
-			    echo '" sub-extraction</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?subname=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=extraction">Export "' . $element['displayname'] . '" sub-extraction</a></p></td>';
 
 			} else {
 
@@ -247,19 +235,7 @@ if ( count ( $refsets ) > 0 ) {
 
 			if ( count ( $reconciled_rows ) > 0 ) {
 
-			    echo "<td><button onclick=\"nbtExportData('sub_extraction', ";
-
-			    echo $refset['id'];
-
-			    echo ", '";
-
-			    echo $element['columnname'];
-
-			    echo '\', 1);">Export "';
-
-			    echo $element['displayname'];
-
-			    echo '" final sub-extraction</button></td>';
+			    echo '<td><p><a href="' . SITE_URL . 'export/save.php?subname=' . $element['columnname'] . '&refsetid=' . $refset['id'] . '&export_type=' . $element['type'] . '&step=final">Export "' . $element['displayname'] . '" final sub-extraction</a></p></td>';
 			    
 			} else {
 

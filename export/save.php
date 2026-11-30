@@ -205,15 +205,13 @@ if ($allgood) {
 	case "sub_extraction":
 	    // A sub-extraction
 
-	    
-	    $se_element = nbt_get_element_for_subextraction_dbname ($_GET['formid']);
+	    $se_element = nbt_get_element_for_subextraction_dbname ($_GET['subname']);
 	    $form = nbt_get_form_for_id($se_element['formid']);
 	    $formname = nbt_remove_special($form['name']);
-
 	    
 	    // Get the columns for the sub-extraction form
 
-	    $subelements = nbt_get_subextraction_elements_for_subextraction_dbname ($_GET['formid']);
+	    $subelements = nbt_get_subextraction_elements_for_subextraction_dbname ($_GET['subname']);
 	    
 	    $fcols = array();
 	    foreach ($subelements as $se) {
@@ -238,10 +236,10 @@ if ($allgood) {
 	    switch ($_GET['step']) {
 		case "extraction":
 
-		    $filename .= "_sub" . $_GET['formid'];
+		    $filename .= "_sub_" . $_GET['subname'];
 		    
 		    foreach ($fcols as $key => $value) {
-			$fcols[$key] = "REPLACE(REPLACE(REPLACE(sub_" . $_POST['formid'] . "." . $value . ", '\\\"', '&quot;'), '\\r', '\\\\n'), '\\n', '\\\\n') as '" . $value . "'";
+			$fcols[$key] = "REPLACE(REPLACE(REPLACE(sub_" . $_GET['subname'] . "." . $value . ", '\\\"', '&quot;'), '\\r', '\\\\n'), '\\n', '\\\\n') as '" . $value . "'";
 		    }
 
 		    $form_cols_string = ", " . implode(", ", $fcols);
@@ -250,11 +248,11 @@ if ($allgood) {
 			$form_cols_string = 0;
 		    }
 		    
-		    $select_cols = "sub_" . $_POST['formid'] . ".referenceid, users.username, " . $rs_cols_string . $form_cols_string;
+		    $select_cols = "sub_" . $_GET['subname'] . ".referenceid, users.username, " . $rs_cols_string . $form_cols_string;
 
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("SELECT " . $select_cols . " FROM referenceset_" . $_POST['refsetid'] . ", sub_" . $_POST['formid'] . ", users WHERE sub_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND sub_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id AND users.id = sub_" . $_POST['formid'] . ".userid;");
+			$stmt = $dbh->prepare("SELECT " . $select_cols . " FROM referenceset_" . $_GET['refsetid'] . ", sub_" . $_GET['subname'] . ", users WHERE sub_" . $_GET['subname'] . ".refsetid = " . $_GET['refsetid'] . " AND sub_" . $_GET['subname'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id AND users.id = sub_" . $_GET['subname'] . ".userid;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -271,10 +269,10 @@ if ($allgood) {
 		    break;
 		case "final":
 
-		    $filename .= "_finalsub" . $_GET['formid'];
+		    $filename .= "_finalsub_" . $_GET['subname'];
 
 		    foreach ($fcols as $key => $value) {
-			$fcols[$key] = "REPLACE(REPLACE(REPLACE(msub_" . $_POST['formid'] . "." . $value . ", '\\\"', '&quot;'), '\\r', '\\\\n'), '\\n', '\\\\n') as '" . $value . "'";
+			$fcols[$key] = "REPLACE(REPLACE(REPLACE(msub_" . $_GET['subname'] . "." . $value . ", '\\\"', '&quot;'), '\\r', '\\\\n'), '\\n', '\\\\n') as '" . $value . "'";
 		    }
 		    
 		    $form_cols_string = ", " . implode(", ", $fcols);
@@ -283,12 +281,12 @@ if ($allgood) {
 			$form_cols_string = 0;
 		    }
 		    
-		    $select_cols = "msub_" . $_POST['formid'] . ".referenceid, " . $rs_cols_string . $form_cols_string;
+		    $select_cols = "msub_" . $_GET['subname'] . ".referenceid, " . $rs_cols_string . $form_cols_string;
 
 		    try {
 
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("mysql -u " . DB_USER . " -p" . DB_PASS . " -h " . DB_HOST . " " . DB_NAME . " -B -e \"SELECT " . $select_cols . " FROM referenceset_" . $_POST['refsetid'] . ", msub_" . $_POST['formid'] . " WHERE msub_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND msub_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id;");
+			$stmt = $dbh->prepare("SELECT " . $select_cols . " FROM referenceset_" . $_GET['refsetid'] . ", msub_" . $_GET['subname'] . " WHERE msub_" . $_GET['subname'] . ".refsetid = " . $_GET['refsetid'] . " AND msub_" . $_GET['subname'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -318,7 +316,7 @@ if ($allgood) {
 	    
 	    switch ($_GET['step']) {
 		case "extraction":
-		    $filename .= "_table" . $_GET['tablename'];
+		    $filename .= "_table_" . $_GET['tablename'];
 		    
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
@@ -338,7 +336,7 @@ if ($allgood) {
 		    
 		    break;
 		case "final":
-		    $filename .= "_finaltable" . $_GET['tablename'];
+		    $filename .= "_finaltable_" . $_GET['tablename'];
 		    
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
@@ -370,7 +368,7 @@ if ($allgood) {
 
 	    switch ($_GET['step']) {
 		case "extraction":
-		    $filename .= "_table" . $_GET['formid'] . $formname;
+		    $filename .= "_subtable_" . $_GET['subtablename'];
 
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
