@@ -122,6 +122,10 @@ foreach ( $subextractions as $subextraction ) {
 		$selectedtags = explode(";", $subextraction[$subelement['dbname']]);
 		$selectedtags = array_map('trim', $selectedtags);
 
+		
+		$tagprompts = explode(";", $subelement['tagprompts']);
+		$tagprompts = array_map('trim', $tagprompts);
+
 		echo '<table class="nbtTabledData">';
 
 		echo '<tr class="nbtTableHeaders"><td>Selected tags</td></tr>';
