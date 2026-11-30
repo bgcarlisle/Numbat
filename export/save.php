@@ -361,7 +361,7 @@ if ($allgood) {
 	case "sub_table":
 	    // Table data from within a sub-extraction
 
-	    $sub_element = nbt_get_sub_table_element_by_tablename ($_POST['formid']);
+	    $sub_element = nbt_get_sub_table_element_by_tablename ($_GET['subtablename']);
 	    $element = nbt_get_form_element_for_elementid ($sub_element['elementid']);
 	    $form = nbt_get_form_for_id($element['formid']);
 	    $formname = nbt_remove_special($form['name']);
@@ -372,7 +372,7 @@ if ($allgood) {
 
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_POST['refsetid'] . ", tabledata_" . $_POST['formid'] . " WHERE tabledata_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND tabledata_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id;");
+			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_GET['refsetid'] . ", tabledata_" . $_GET['subtablename'] . " WHERE tabledata_" . $_GET['subtablename'] . ".refsetid = " . $_GET['refsetid'] . " AND tabledata_" . $_GET['subtablename'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -388,11 +388,11 @@ if ($allgood) {
 		    
 		    break;
 		case "final":
-		    $filename .= "_finaltable" . $_GET['formid'] . $formname;
+		    $filename .= "_finalsubtable_" . $_GET['subtablename'];
 		    
 		    try {
 			$dbh = new PDO('mysql:dbname=' . DB_NAME . ';host=' . DB_HOST, DB_USER, DB_PASS, array(Pdo\Mysql::ATTR_INIT_COMMAND => "SET NAMES utf8"));
-			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_POST['refsetid'] . ", mtable_" . $_POST['formid'] . " WHERE mtable_" . $_POST['formid'] . ".refsetid = " . $_POST['refsetid'] . " AND mtable_" . $_POST['formid'] . ".referenceid = referenceset_" . $_POST['refsetid'] . ".id;");
+			$stmt = $dbh->prepare("SELECT * FROM referenceset_" . $_GET['refsetid'] . ", mtable_" . $_GET['subtablename'] . " WHERE mtable_" . $_GET['subtablename'] . ".refsetid = " . $_GET['refsetid'] . " AND mtable_" . $_GET['subtablename'] . ".referenceid = referenceset_" . $_GET['refsetid'] . ".id;");
 
 			if ( $stmt->execute() ) {
 			    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
