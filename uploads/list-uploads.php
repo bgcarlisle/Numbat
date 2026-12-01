@@ -23,13 +23,29 @@
     
     <table class="nbtTabledData">
 	<tr class="nbtTableHeaders">
+	    <?php
+
+	    if (isset($path)) {
+		echo '<td>&nbsp;</td>';
+	    }
+
+	    ?>
 	    <td>When uploaded</td>
 	    <td>File name</td>
 	    <td>Uploaded by</td>
 	    <td>Delete</td>
 	</tr>
 	<?php foreach ($files_in_db as $file) { ?>
+	    
 	    <tr id="nbtUploadRow<?php echo $file[0]; ?>">
+		<?php
+
+		if (isset($path) && is_array($file) && $file['filename'] == $path) {
+		    echo '<td>✅</td>';
+		} elseif (isset($path)) {
+		    echo '<td>&nbsp;</td>';
+		}
+		?>
 		<td><?php echo $file['when_uploaded']; ?></td>
 		<td>
 		    <a href="<?php echo SITE_URL; ?>uploads/files/<?php echo $file['filename']; ?>" target="_blank"><?php echo $file['filename']; ?></a>

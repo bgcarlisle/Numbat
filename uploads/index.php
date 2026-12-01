@@ -6,7 +6,7 @@ if ( nbt_user_is_logged_in () ) { // User is logged in
 
     if ( nbt_get_privileges_for_userid ( $_SESSION[INSTALL_HASH . '_nbt_userid'] ) == 4 ) {
 
-	if ($_POST['action'] == "upload") { // Trying to upload
+	if (isset ($_POST['action']) && $_POST['action'] == "upload") { // Trying to upload
 
 	    if ($_FILES["file"]["error"][0] > 0) { // There's an upload error
 		
@@ -27,7 +27,7 @@ if ( nbt_user_is_logged_in () ) { // User is logged in
 		}
 		
 	    } else { // No error on upload
-
+		
                 include ( ABS_PATH . "header.php" );
 
 		if ( ! is_dir ( ABS_PATH . "uploads/files/" ) ) {
@@ -46,7 +46,14 @@ if ( nbt_user_is_logged_in () ) { // User is logged in
 		for ($i = 0; $i < $files_n; $i++) {
 
 		    $path = $_FILES["file"]["name"][$i];
+		    $target_file = ABS_PATH . "uploads/files/" . $path;
 		    $ext = pathinfo($path, PATHINFO_EXTENSION);
+
+		    if (file_exists($target_file)) {
+			$nbtErrorText = "Error: A file named '" . htmlspecialchars($path) . "' already exists.";
+			include ( ABS_PATH . "error.php" );
+			exit; // Stop execution so it doesn't show the success page below
+		    }
 
 		    // Record upload in db
 		    $upload_id = nbt_new_file_upload($path, $_SESSION[INSTALL_HASH . '_nbt_userid']);
@@ -69,8 +76,8 @@ if ( nbt_user_is_logged_in () ) { // User is logged in
 		    
 		}
 
+		// Successful upload
 		include ( ABS_PATH . "header.php" );
-		include ( ABS_PATH . "uploads/success.php");
 		include ( ABS_PATH . "uploads/list-uploads.php");
 		
 	    }
