@@ -430,13 +430,31 @@
 
 	if ( ! file_exists ( $_POST['abs_path'] . "backup/dumpfiles/" ) ) {
 
-	    if ( mkdir ( $_POST['abs_path'] . "backup/dumpfiles/" ) ) {
+	    if ( mkdir ( $_POST['abs_path'] . "backup/dumpfiles/", 0777 ) ) {
 
 		echo "<p>Backup directory created &#x2713;</p>";
 
 	    } else {
 
 		echo "<p>Error creating backup directory</p>";
+
+		$error = TRUE;
+
+	    }
+
+	}
+
+	// make a place to save uploads
+
+	if ( ! file_exists ( $_POST['abs_path'] . "uploads/files/" ) ) {
+
+	    if ( mkdir ( $_POST['abs_path'] . "uploads/files/", 0777 ) ) {
+
+		echo "<p>File upload directory created &#x2713;</p>";
+
+	    } else {
+
+		echo "<p>Error creating file upload directory</p>";
 
 		$error = TRUE;
 
